@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>OTP Verification — Secure Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <h1>OTP VERIFICATION</h1>
+    <section class="stage">
+      <div class="auth-card" id="authCard">
+        <div class="progress-line" id="progressLine"></div>
+
+        <section class="screen phone-screen" id="phoneScreen">
+          <div class="phone-icon" aria-hidden="true">▯</div>
+          <h2>Secure Login</h2>
+          <p class="description">Enter your phone number to receive a verification code.</p>
+          <label class="sr-only" for="phoneInput">Phone number</label>
+          <input id="phoneInput" class="phone-input" type="tel" inputmode="tel"
+            autocomplete="tel" placeholder="(555) 000-0000" maxlength="16">
+          <p class="error" id="phoneError" role="alert"></p>
+          <button class="primary-button" id="sendCode" type="button">Get Verification Code</button>
+        </section>
+
+        <section class="screen otp-screen" id="otpScreen" hidden>
+          <div class="phone-icon" aria-hidden="true">▯</div>
+          <h2>Verify OTP</h2>
+          <p class="description">Sent to <strong id="sentNumber">(986) 900-9945</strong></p>
+          <div class="otp-inputs" id="otpInputs" aria-label="Six digit verification code">
+            <input aria-label="Digit 1" inputmode="numeric" maxlength="1" autocomplete="one-time-code">
+            <input aria-label="Digit 2" inputmode="numeric" maxlength="1">
+            <input aria-label="Digit 3" inputmode="numeric" maxlength="1">
+            <input aria-label="Digit 4" inputmode="numeric" maxlength="1">
+            <input aria-label="Digit 5" inputmode="numeric" maxlength="1">
+            <input aria-label="Digit 6" inputmode="numeric" maxlength="1">
+          </div>
+          <div class="keypad" id="keypad" aria-label="On-screen numeric keypad">
+            <button type="button" data-key="1">1</button>
+            <button type="button" data-key="2">2</button>
+            <button type="button" data-key="3">3</button>
+            <button type="button" data-key="4">4</button>
+            <button type="button" data-key="5">5</button>
+            <button type="button" data-key="6">6</button>
+            <button type="button" data-key="7">7</button>
+            <button type="button" data-key="8">8</button>
+            <button type="button" data-key="9">9</button>
+            <button type="button" data-action="clear">Clear</button>
+            <button type="button" data-key="0">0</button>
+            <button type="button" data-action="delete">Del</button>
+          </div>
+          <p class="error otp-error" id="otpError" role="alert"></p>
+          <button class="primary-button verify-button" id="verifyCode" type="button" disabled>Verify &amp; Proceed</button>
+          <p class="demo-note">Demo Mode: Use code <strong>123456</strong></p>
+        </section>
+
+        <section class="screen success-screen" id="successScreen" hidden>
+          <div class="success-mark" aria-hidden="true">✓</div>
+          <h2>Welcome Aboard!</h2>
+          <p class="description">Your identity has been verified successfully.</p>
+          <button class="done-button" id="doneButton" type="button">Done</button>
+        </section>
+      </div>
+      <div class="stage-caption">Comment "OTP" for code</div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
